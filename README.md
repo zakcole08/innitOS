@@ -24,7 +24,7 @@ git clone https://github.com/zakcole08/innitOS
 2. Run the build script
 ```bash
 cd innitOS
-./build.sh
+make
 ```
 3. Start the VM - this will use your current linux kernel by default
 ```bash
