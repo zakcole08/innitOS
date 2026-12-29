@@ -27,5 +27,6 @@ int cmd_compile(int argc, char **argv);
 int cmd_ls(int argc, char **argv);
 int cmd_cat(int argc, char **argv);
 int cmd_cd(int argc, char **argv);
+int cmd_papyrus(int argc, char ** argv);
 
 #endif

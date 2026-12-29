@@ -15,35 +15,45 @@ int exec(const char *command) {
 
 	char *token = strtok(cmd_copy, " ");
 	while (token != NULL && i < 63) {
-			args[i++] = token;
-			token = strtok(NULL, " ");
+		args[i++] = token;
+		token = strtok(NULL, " ");
 	}
 	args[i] = NULL;
 
 	if (i == 0) {
-			free(cmd_copy);
-			return -1;
+		free(cmd_copy);
+		return -1;
 	}
 
 	pid_t pid = fork();
 	if (pid == -1) {
-			free(cmd_copy);
-			return -1;
+		free(cmd_copy);
+		return -1;
 	}
 
 	if (pid == 0) {
-			execv(args[0], args); 
-			perror("innitOS exec failed");
-			_exit(127);
+		execv(args[0], args); 
+		perror("innitOS exec failed");
+		_exit(127);
 	}
 	else {
 		int status;
-		waitpid(pid, &status, 0);
+		if (waitpid(pid, &status, 0) == -1) {
+			perror("waitpid");
+			free(cmd_copy);
+			return -1;
+		}
 		free(cmd_copy);
-			
+
 		if (WIFEXITED(status)) {
+			printf("Process exited: %d\n", WEXITSTATUS(status));
 			return WEXITSTATUS(status);
 		}
+
+		if (WIFSIGNALED(status)) {
+			printf("Process killed by signal: %d\n", WTERMSIG(status));
+		}
+
 		return -1;
 	}
 }

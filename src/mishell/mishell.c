@@ -71,6 +71,7 @@ int main() {
 	hash_insert("ls", cmd_ls, "List files and directories");
 	hash_insert("cat", cmd_cat, "Concatenate file / Show file contents");
 	hash_insert("cd", cmd_cd, "Change directory");
+	hash_insert("papyrus", cmd_papyrus, "text editor");
 
 	char input[1024];
 	printf("innitOS %s\n", version);
@@ -82,6 +83,10 @@ int main() {
 		
 		// strip trailing newline char
 		input[strcspn(input, "\n")] = '\0';
+		
+		if (strcmp(input, "exit") == 0 || strcmp(input, "exit;") == 0) {
+			return 42;
+		}
 
 		if (strlen(input) == 0) {
 		 	continue;
