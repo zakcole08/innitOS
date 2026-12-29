@@ -17,7 +17,9 @@ fi
 #  -nographic \
 #  -append "console=ttyS0 rdinit=/sbin/innit"
 
-kvm \
+qemu-system-x86_64 \
   -kernel "$KERNEL" \
   -drive format=raw,file=innitOS.img \
-  -append "root=/dev/sda rw"
+  -append "root=/dev/sda rw console=ttyS0" \
+  -display none \
+  -serial mon:stdio
