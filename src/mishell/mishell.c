@@ -73,6 +73,7 @@ int main() {
 	hash_insert("cd", cmd_cd, "Change directory");
 	hash_insert("papyrus", cmd_papyrus, "text editor");
 	hash_insert("exec", cmd_exec, "execute a binary");
+	hash_insert("ip", cmd_ip, "show network interfaces");
 
 	char input[1024];
 	// setup PATH

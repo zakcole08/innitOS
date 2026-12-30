@@ -19,7 +19,8 @@ int cmd_help(int argc, char **argv) {
 	printf("echo		- print a string\n");
 	printf("ls			- list files and directories\n");
 	printf("cat			- concatenate file / show file contents\n");
-	printf("papyrus - text editor");
-	printf("exec		- execute a binary");
+	printf("papyrus - text editor\n");
+	printf("exec		- execute a binary\n");
+	printf("ip			- show network interfaces\n");
 	return 0;
 }

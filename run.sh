@@ -22,4 +22,6 @@ qemu-system-x86_64 \
   -drive format=raw,file=innitOS.img \
   -append "root=/dev/sda rw console=ttyS0" \
   -display none \
-  -serial mon:stdio
+  -serial mon:stdio \
+  -netdev user,id=net0 \
+  -device virtio-net-pci,netdev=net0
