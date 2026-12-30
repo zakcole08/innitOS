@@ -72,8 +72,12 @@ int main() {
 	hash_insert("cat", cmd_cat, "Concatenate file / Show file contents");
 	hash_insert("cd", cmd_cd, "Change directory");
 	hash_insert("papyrus", cmd_papyrus, "text editor");
+	hash_insert("exec", cmd_exec, "execute a binary");
 
 	char input[1024];
+	// setup PATH
+	setenv("PATH", "/bin:/usr/bin", 1);
+	
 	printf("innitOS %s\n", version);
 	while (1) {
 		printf("> ");

@@ -3,7 +3,6 @@
 #include <string.h>
 #include <unistd.h>
 #include <sys/wait.h>
-#include "command.h"
 #include "../../utils/utils.h"
 
 int cmd_compile(int argc, char **argv) {
@@ -19,7 +18,7 @@ int cmd_compile(int argc, char **argv) {
 			return 1;
 	}
 
-	fprintf(f, "#include <stdio.h>\nint main() { %s; return 0; }\n", code);
+	fprintf(f, "#include <stdio.h>\n#include <unistd.h>\nint main() { %s; return 0; }\n", code);
 	fclose(f);
 
 	int status = exec("/usr/bin/gcc -static /tmp/jit.c -o /tmp/output");

@@ -20,5 +20,6 @@ int cmd_help(int argc, char **argv) {
 	printf("ls			- list files and directories\n");
 	printf("cat			- concatenate file / show file contents\n");
 	printf("papyrus - text editor");
+	printf("exec		- execute a binary");
 	return 0;
 }
