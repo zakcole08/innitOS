@@ -2,11 +2,12 @@
 #include <string.h>
 #include <unistd.h>
 #include <sys/ioctl.h>
+#include <sys/socket.h>
 #include <ifaddrs.h>
 #include <net/if.h>
-#include <arpa/inet.h>
-#include <sys/socket.h>
+#include <net/route.h>
 #include <netinet/in.h>
+#include <arpa/inet.h>
 #include "../../global.h"
 
 int interface_set(const char *name, const char *ip) {
@@ -72,6 +73,76 @@ int interface_up(const char *name) {
 	return 0;
 }
 
+int interface_mask(const char *name, const char *mask) {
+	int fd = socket(AF_INET, SOCK_DGRAM, 0);
+	if (fd < 0) {
+		perror("socket");
+		return 1;
+	}
+
+	struct ifreq ifr = {0};
+	struct sockaddr_in addr = {0};
+
+	strncpy(ifr.ifr_name, name, IFNAMSIZ - 1);
+	addr.sin_family = AF_INET;
+
+	if (inet_pton(AF_INET, mask, &addr.sin_addr) != 1) {
+		printf("Invalid netmask\n");
+		close(fd);
+		return 1;
+	}
+
+	memcpy(&ifr.ifr_netmask, &addr, sizeof(addr));
+
+	if (ioctl(fd, SIOCSIFNETMASK, &ifr) < 0) {
+		perror("SIOCSIFNETMASK");
+		close(fd);
+		return 1;
+	}
+
+	close(fd);
+	return 0;
+}
+
+int interface_gateway(const char *name, const char *gateway) {
+	int fd = socket(AF_INET, SOCK_DGRAM, 0);
+	if (fd < 0) {
+		perror("socket");
+		return 1;
+	}
+
+	struct rtentry route = {0};
+	struct sockaddr_in *addr;
+
+	addr = (struct sockaddr_in *)&route.rt_gateway;
+	addr->sin_family = AF_INET;
+
+	if (inet_pton(AF_INET, gateway, &addr->sin_addr) != 1) {
+		printf("Invalid gateway\n");
+		close(fd);
+		return 1;
+	}
+
+	addr = (struct sockaddr_in *)&route.rt_dst;
+	addr->sin_family = AF_INET;
+	addr->sin_addr.s_addr = INADDR_ANY;
+
+	addr = (struct sockaddr_in *)&route.rt_genmask;
+	addr->sin_family = AF_INET;
+	addr->sin_addr.s_addr = INADDR_ANY;
+
+	route.rt_flags = RTF_UP | RTF_GATEWAY;
+	route.rt_dev = (char *)name;
+
+	if (ioctl(fd, SIOCADDRT, &route) < 0) {
+		perror("SIOCADDRT");
+		close(fd);
+		return 1;
+	}
+
+	close(fd);
+	return 0;
+}
 
 int cmd_ip(int argc, char **argv) {
 	if (argc == 3 && strcmp(argv[1], "up") == 0)
@@ -79,6 +150,10 @@ int cmd_ip(int argc, char **argv) {
 	if (argc == 4 && strcmp(argv[1], "set") == 0) {
 		return interface_set(argv[2], argv[3]);
 	}
+	if (argc == 4 && strcmp(argv[1], "mask") == 0)
+		return interface_mask(argv[2], argv[3]);
+	if (argc == 4 && strcmp(argv[1], "gateway") == 0)
+		return interface_gateway(argv[2], argv[3]);
 
 	struct ifaddrs *interfaces;
 

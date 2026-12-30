@@ -30,5 +30,6 @@ int cmd_cd(int argc, char **argv);
 int cmd_papyrus(int argc, char ** argv);
 int cmd_exec(int argc, char **argv);
 int cmd_ip(int argc, char **argv);
+int cmd_ping(int argc, char **argv);
 
 #endif

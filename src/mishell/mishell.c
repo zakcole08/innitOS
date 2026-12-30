@@ -74,6 +74,7 @@ int main() {
 	hash_insert("papyrus", cmd_papyrus, "text editor");
 	hash_insert("exec", cmd_exec, "execute a binary");
 	hash_insert("ip", cmd_ip, "show network interfaces");
+	hash_insert("ping", cmd_ping, "ICMP ping");
 
 	char input[1024];
 	// setup PATH
