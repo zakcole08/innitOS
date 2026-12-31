@@ -71,10 +71,11 @@ int main() {
 	hash_insert("ls", cmd_ls, "List files and directories");
 	hash_insert("cat", cmd_cat, "Concatenate file / Show file contents");
 	hash_insert("cd", cmd_cd, "Change directory");
-	hash_insert("papyrus", cmd_papyrus, "text editor");
-	hash_insert("exec", cmd_exec, "execute a binary");
-	hash_insert("ip", cmd_ip, "show network interfaces");
+	hash_insert("papyrus", cmd_papyrus, "Text editor");
+	hash_insert("exec", cmd_exec, "Execute a binary");
+	hash_insert("ip", cmd_ip, "Show network interfaces");
 	hash_insert("ping", cmd_ping, "ICMP ping");
+	hash_insert("rm", cmd_rm, "Remove a file");
 
 	char input[1024];
 	// setup PATH

@@ -14,13 +14,14 @@ You should have received a copy of the GNU General Public License along with thi
 
 int cmd_help(int argc, char **argv) {
 	printf("innitOS v0.1\n");
-  printf("help		- show this menu\n");
-  printf("pwd			- show current directory\n");
-	printf("echo		- print a string\n");
-	printf("ls			- list files and directories\n");
-	printf("cat			- concatenate file / show file contents\n");
-	printf("papyrus - text editor\n");
-	printf("exec		- execute a binary\n");
-	printf("ip			- show network interfaces\n");
+  printf("help\t\t- Show this menu\n");
+  printf("pwd\t\t- Show current directory\n");
+	printf("echo\t\t- Print a string\n");
+	printf("ls\t\t- List files and directories\n");
+	printf("cat\t\t- Concatenate file / show file contents\n");
+	printf("papyrus\t\t- Text editor\n");
+	printf("rm\t\t- Remove a file\n");
+	printf("exec\t\t- Execute a binary\n");
+	printf("ip\t\t- Show network interfaces\n");
 	return 0;
 }
