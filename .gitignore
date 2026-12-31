@@ -3,3 +3,8 @@
 *.img
 *.un~
 rootfs/
+innitOS.img
+tmp_gcc/
+gcc_toolchain.tgz
+curl_download
+mnt_disk/
