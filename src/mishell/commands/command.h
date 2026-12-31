@@ -32,5 +32,6 @@ int cmd_exec(int argc, char **argv);
 int cmd_ip(int argc, char **argv);
 int cmd_ping(int argc, char **argv);
 int cmd_rm(int argc, char **argv);
+int cmd_pkg(int argc, char **argv);
 
 #endif

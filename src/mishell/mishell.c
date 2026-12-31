@@ -76,6 +76,7 @@ int main() {
 	hash_insert("ip", cmd_ip, "Show network interfaces");
 	hash_insert("ping", cmd_ping, "ICMP ping");
 	hash_insert("rm", cmd_rm, "Remove a file");
+	hash_insert("pkg", cmd_pkg, "Manage packages");
 
 	char input[1024];
 	// setup PATH

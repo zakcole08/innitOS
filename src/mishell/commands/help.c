@@ -23,5 +23,6 @@ int cmd_help(int argc, char **argv) {
 	printf("rm\t\t- Remove a file\n");
 	printf("exec\t\t- Execute a binary\n");
 	printf("ip\t\t- Show network interfaces\n");
+	printf("pkg\t\t- Manage packages\n");
 	return 0;
 }
